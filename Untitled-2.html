@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Rap Beat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap');
+        
+        :root {
+            --primary: #ff2d75;
+            --secondary: #5e2bff;
+            --dark: #0f0f1a;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 45, 117, 0.3);
+        }
+        
+        .vinyl {
+            animation: spin 4s linear infinite;
+            animation-play-state: paused;
+        }
+        
+        .playing .vinyl {
+            animation-play-state: running;
+        }
+        
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .waveform {
+            background: linear-gradient(90deg, #5e2bff, transparent) left/50px 100% repeat-x,
+                        linear-gradient(90deg, #ff2d75, transparent) left/60px 100% repeat-x;
+            animation: wave 3s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes wave {
+            100% {
+                background-position-x: 100px, 120px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-dark/90 backdrop-blur-sm border-b border-gray-800">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold gradient-text">Anime<span class="text-white">Rap</span></h1>
+            </div>
+            
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#" class="hover:text-primary transition">Início</a></li>
+                <li><a href="#" class="hover:text-primary transition">Playlists</a></li>
+                <li><a href="#" class="hover:text-primary transition">Artistas</a></li>
+                <li><a href="#" class="hover:text-primary transition">Sobre</a></li>
+            </ul>
+            
+            <button class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    O melhor do <span class="gradient-text">anime rap</span> em um só lugar
+                </h2>
+                <p class="text-lg text-gray-300 mb-8">
+                    Descubra beats inspirados nos seus animes favoritos e rappers que transformam suas cenas em letras épicas.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="gradient-bg text-white px-6 py-3 rounded-full font-bold hover:opacity-90 transition">
+                        Começar a ouvir
+                    </button>
+                    <button class="border-2 border-primary text-primary px-6 py-3 rounded-full font-bold hover:bg-primary/10 transition">
+                        Ver playlists
+                    </button>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 relative">
+                <div class="vinyl w-64 h-64 bg-gray-900 rounded-full border-8 border-gray-800 shadow-xl mx-auto relative overflow-hidden">
+                    <div class="absolute inset-4 rounded-full bg-gray-800 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-dark border-4 border-gray-700"></div>
+                    </div>
+                    <div class="absolute inset-0 rounded-full border-t-4 border-b-4 border-primary/30 transform rotate-45"></div>
+                    <div class="absolute inset-0 rounded-full border-l-4 border-r-4 border-primary/30 transform rotate-12"></div>
+                </div>
+                <div class="waveform absolute -bottom-10 left-0 right-0 h-20 rounded-lg"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Songs -->
+    <section class="py-16 px-6 bg-dark/50">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-3xl font-bold">Músicas em destaque</h2>
+                <a href="#" class="text-primary hover:underline">Ver todas</a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Song 1 -->
+                <div class="song-card bg-gray-900/50 rounded-xl p-4 transition cursor-pointer group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <button class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="rounded-lg overflow-hidden mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d7909045-b3b5-44d5-a381-ab4bebbe47e9.png" alt="Capa do álbum de rap anime com personagens de Attack on Titan em estilo street art" class="w-full aspect-square object-cover" />
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Titans Never Die</h3>
+                    <p class="text-gray-400">Anime Rap Collective</p>
+                </div>
+                
+                <!-- Song 2 -->
+                <div class="song-card bg-gray-900/50 rounded-xl p-4 transition cursor-pointer group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <button class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="rounded-lg overflow-hidden mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7bf0b8ba-c0c5-4439-b2fc-07837e4cfad4.png" alt="Capa de álbum de Naruto Shippuden com o protagonista em estilo graffiti urbano" class="w-full aspect-square object-cover" />
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Hokage Dreams</h3>
+                    <p class="text-gray-400">Shinobi Beats</p>
+                </div>
+                
+                <!-- Song 3 -->
+                <div class="song-card bg-gray-900/50 rounded-xl p-4 transition cursor-pointer group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <button class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="rounded-lg overflow-hidden mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c6e4fb46-e31c-4492-92c5-2e109211d2c8.png" alt="Capa de Demon Slayer com Tanjiro em cena de ação estilo pintura digital vibrante" class="w-full aspect-square object-cover" />
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Breath of Fire</h3>
+                    <p class="text-gray-400">Hashira Sounds</p>
+                </div>
+                
+                <!-- Song 4 -->
+                <div class="song-card bg-gray-900/50 rounded-xl p-4 transition cursor-pointer group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <button class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="rounded-lg overflow-hidden mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6d868bc6-a944-4d24-89c8-18a5dc830d15.png" alt="Capa de One Piece com Luffy e tripulação em estilo pop art colorido" class="w-full aspect-square object-cover" />
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">King of Pirates</h3>
+                    <p class="text-gray-400">Straw Hat Music</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Music Player -->
+    <div class="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 z-50 p-4">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="flex items-center gap-4">
+                    <div class="vinyl w-16 h-16 bg-gray-800 rounded-full border-4 border-gray-700 relative overflow-hidden">
+                        <div class="absolute inset-2 rounded-full bg-gray-700 flex items-center justify-center">
+                            <div class="w-4 h-4 rounded-full bg-dark"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">Titans Never Die</h4>
+                        <p class="text-sm text-gray-400">Anime Rap Collective</p>
+                    </div>
+                </div>
+                
+                <div class="flex-1 max-w-2xl">
+                    <div class="flex items-center justify-center gap-4 mb-2">
+                        <button class="text-gray-400 hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.333 4zM4.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0011 16V8a1 1 0 00-1.6-.8l-5.334 4z" />
+                            </svg>
+                        </button>
+                        <button class="text-gray-400 hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <button class="w-10 h-10 gradient-bg rounded-full flex items-center justify-center hover:opacity-90">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </button>
+                        <button class="text-gray-400 hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <button class="text-gray-400 hover:text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-gray-500">1:23</span>
+                        <div class="flex-1 h-1 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full gradient-bg rounded-full" style="width: 30%"></div>
+                        </div>
+                        <span class="text-xs text-gray-500">3:45</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button class="text-gray-400 hover:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15.536a5 5 0 000-7.072m2.828 9.9a9 9 0 000-12.728" />
+                        </svg>
+                    </button>
+                    <button class="text-gray-400 hover:text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg>
+                    </button>
+                    <div class="w-8 h:8 bg-gray-800 rounded-full overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b4124ea7-1419-4635-a90a-e6146a85e279.png" alt="Ícone do usuário com avatar estilo anime" class="w-full h-full object-cover" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Player functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Play/pause vinyl animation
+            const playBtn = document.querySelector('.gradient-bg');
+            const vinyls = document.querySelectorAll('.vinyl');
+            
+            playBtn.addEventListener('click', function() {
+                const player = document.querySelector('.music-player');
+                vinyls.forEach(vinyl => {
+                    vinyl.parentElement.classList.toggle('playing');
+                });
+                
+                const icon = playBtn.querySelector('svg');
+                if (icon.getAttribute('data-state') === 'play') {
+                    icon.setAttribute('data-state', 'pause');
+                    icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />';
+                } else {
+                    icon.setAttribute('data-state', 'play');
+                    icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />';
+                }
+            });
+            
+            // Song card hover play
+            const songCards = document.querySelectorAll('.song-card');
+            songCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // In a real app, this would load the song into the player
+                    const title = this.querySelector('h3').textContent;
+                    const artist = this.querySelector('p').textContent;
+                    
+                    document.querySelector('.music-player h4').textContent = title;
+                    document.querySelector('.music-player p').textContent = artist;
+                    
+                    // Reset player state
+                    vinyls.forEach(vinyl => {
+                        vinyl.parentElement.classList.add('playing');
+                    });
+                    const icon = playBtn.querySelector('svg');
+                    icon.setAttribute('data-state', 'play');
+                    icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
